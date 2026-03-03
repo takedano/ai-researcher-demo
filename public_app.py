@@ -94,13 +94,17 @@ if start_btn:
         else:
             st.snow()
             
+        # エラーが起きても、第1稿が完成していれば表示する（せっかくの成果物を無駄にしないため）
+        if "draft_report" in locals() and not ("429" in draft_report or "RESOURCE_EXHAUSTED" in draft_report):
             st.markdown("<div class='report-card'>", unsafe_allow_html=True)
-            st.header("📑 完成したレポート")
+            st.header("📑 完成した第1稿レポート")
             st.markdown(draft_report)
             st.markdown("</div>", unsafe_allow_html=True)
             
             st.markdown("<br>", unsafe_allow_html=True)
             
+        # ファクトチェックが正常に終わっていれば表示する
+        if "check_result" in locals() and not ("429" in check_result or "RESOURCE_EXHAUSTED" in check_result):
             st.markdown("<div class='report-card' style='border-left: 5px solid #ef4444;'>", unsafe_allow_html=True)
             st.header("🚨 ファクトチェック結果")
             st.markdown(check_result)
